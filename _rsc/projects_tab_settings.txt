@@ -1,0 +1,36 @@
+4:"$Sreact.fragment"
+6:I[90484,[],"OutletBoundary"]
+7:"$Sreact.suspense"
+9:"ViewportBoundary"
+a:I[90484,[],"$9"]
+c:"MetadataBoundary"
+d:I[90484,[],"$c"]
+3:[["children",{"s":"__PAGE__","d":{"r":["$","$4","c",{"children":["$L5",null,["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"p":false,"v":null}}]]
+2:[["children",{"s":"projects","h":0,"d":{"r":null,"p":true,"v":null},"c":"$Q3"}]]
+1:[["children",{"s":"(canvas)","h":16,"d":{"r":null,"p":true,"v":null},"c":"$Q2"}]]
+0:{"q":"?tab=settings","i":false,"S":false,"r":"$undefined","t":{"t":{"s":"","h":16,"d":{"r":null,"p":true,"v":null},"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$La","gAR7c35bDkUCpd5ItYX6Nv",{"children":"$Lb"}],["$","$Ld","gAR7c35bDkUCpd5ItYX6Nm",{"children":[["$","div",null,{"hidden":true,"children":["$","$7",null,{"name":"Next.Metadata","children":"$Le"}]}],null]}]]}],"p":false,"v":null}}}
+f:"static/chunks/f4812263-0ab8886af132a1eb.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+10:"static/chunks/8409-5a5b9559bd523a2d.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+11:"static/chunks/8500-9bd3e39d538d3d06.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+12:"static/chunks/5119-4c67daf0b10231ed.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+13:"static/chunks/7547-8d18c6536aa224c5.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+14:"static/chunks/8263-61ae4553468e8567.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+15:"static/chunks/2555-c0a0d0a711ad46b8.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+16:"static/chunks/8457-4ee6ce9b6d2a51f9.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+17:"static/chunks/4459-25c78f1de7fdc305.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+18:"static/chunks/7626-d18be71cbfb78ecb.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+19:"static/chunks/4734-193cf56d8a4eac96.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+1a:"static/chunks/6266-2e7601eae2a4d34b.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+1b:"static/chunks/3172-31951e7ee1542d69.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+1c:"static/chunks/7484-29bf8d56066bcda1.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+1d:"static/chunks/9782-bb79fac733e7756b.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+1e:"static/chunks/7040-fab6d9bcabee53e8.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+1f:"static/chunks/app/(canvas)/projects/page-6282309894dd868d.js?dpl=2726adcadcf626a1246af2339a6b5352a130162c"
+20:"WorkspacePageGate"
+21:I[13172,["6393","$f","8409","$10","8500","$11","5119","$12","7547","$13","8263","$14","2555","$15","8457","$16","4459","$17","7626","$18","4734","$19","6266","$1a","3172","$1b","7484","$1c","9782","$1d","7040","$1e","3343","$1f"],"$20"]
+22:I[57040,["6393","$f","8409","$10","8500","$11","5119","$12","7547","$13","8263","$14","2555","$15","8457","$16","4459","$17","7626","$18","4734","$19","6266","$1a","3172","$1b","7484","$1c","9782","$1d","7040","$1e","3343","$1f"],"SettingsPage",1]
+5:["$","$L21",null,{"children":["$","$L22",null,{}]}]
+b:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"}],["$","meta","2",{"name":"theme-color","content":"#101012"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+23:I[86869,[],"IconMark"]
+8:null
+e:[["$","title","0",{"children":"é˜¿æ°´ç”»å¸ƒ Â· AI Image Workspace"}],["$","meta","1",{"name":"description","content":"åœ¨æ— é™ç”»å¸ƒä¸­ç”Ÿæˆã€æ ‡æ³¨å¹¶è¿­ä»£å›¾ç‰‡ã€‚"}],["$","link","2",{"rel":"shortcut icon","href":"/brand/asui-canvas-icon.svg"}],["$","link","3",{"rel":"icon","href":"/favicon.ico?603d046c9a6fdfbb","type":"image/x-icon","sizes":"16x16"}],["$","link","4",{"rel":"icon","href":"/brand/asui-canvas-icon.svg"}],["$","link","5",{"rel":"apple-touch-icon","href":"/brand/asui-canvas-icon.svg"}],["$","$L23","6",{}]]

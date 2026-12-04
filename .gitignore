@@ -1,0 +1,24 @@
+# Local keys, profiles and authentication material
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
+*credentials*
+*secrets*
+*.local.json
+# User workspaces, media, caches and traces
+_runtime/
+_verify*/
+canvas-assets/
+_api/style-details/
+workspace*/
+user-data*/
+*.har
+*.log
+*.sqlite*
+*.db
+.DS_Store
+node_modules/
