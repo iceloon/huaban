@@ -1,22 +1,22 @@
 {
   "/projects": {
     "file": "projects.txt",
-    "size": 4252,
+    "size": 4354,
     "prefetch": false
   },
   "/styles": {
     "file": "styles.txt",
-    "size": 8025,
+    "size": 8127,
     "prefetch": true
   },
   "/assets": {
     "file": "assets.txt",
-    "size": 7996,
+    "size": 8098,
     "prefetch": true
   },
   "/projects?tab=settings": {
     "file": "projects_tab_settings.txt",
-    "size": 3899,
+    "size": 4001,
     "prefetch": false,
     "cache": ""
   }
