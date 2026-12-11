@@ -151,3 +151,141 @@ for (const status of ['queued', 'running', 'failed', 'cancelled', 'expired', 'su
     }
   });
 }
+
+const grok = 'grok-imagine-video';
+const grokVideos = `${gateway}/v1/videos`;
+const grokCreateUrl = `${grokVideos}/generations`;
+const grokCreate = { ...create, videoModel: grok };
+const grokSrc = 'https://media.example.invalid/grok-offline.mp4';
+
+function assertRejected(res, context) {
+  assert.ok(!res.ok && res.status >= 400, context);
+  assert.ok(res.body.error, context);
+  assert.ok(!res.body.video?.src && !res.body.task?.taskId, context);
+}
+
+test('Grok creates with its own JSON schema and polls by the returned request_id', async t => {
+  const id = 'mock-grok-request-1'; // Not an Ark task-id prefix.
+  const { post, calls } = await fixture(t, call => Response.json(call.method === 'POST'
+    ? { request_id: id } : { status: 'pending' }));
+  const submitted = await post(grokCreate);
+  assert.ok(submitted.ok, JSON.stringify(submitted.body));
+  assert.equal(submitted.body.task.taskId, id);
+  const req = onlyCall(calls, 'POST', grokCreateUrl);
+  assert.match(req.headers['content-type'], /^application\/json\b/i);
+  assert.deepEqual(JSON.parse(req.body), {
+    model: grok, prompt: create.prompt, duration: create.durationSeconds,
+    aspect_ratio: create.aspectRatio, resolution: create.resolution,
+  });
+
+  const polled = await post({ action: 'poll', videoModel: grok, taskId: submitted.body.task.taskId });
+  assert.ok(polled.ok, JSON.stringify(polled.body));
+  assert.equal(polled.body.task.taskId, id);
+  assert.ok(['queued', 'running', 'pending'].includes(polled.body.task.status), 'a pending task remains in progress');
+  assert.ok(!polled.body.video);
+  assert.equal(onlyCall(calls.slice(1), 'GET', `${grokVideos}/${id}`).body, '');
+});
+
+test('the alternate Grok model is validated and submitted under its exact configured name', async t => {
+  const videoModel = `${grok}-1.5`;
+  const { post, calls } = await fixture(t, call => Response.json(call.method === 'GET'
+    ? { data: [{ id: videoModel }] } : { request_id: 'mock-grok-alternate' }));
+  const validated = await post({ action: 'validate', videoModel });
+  assert.ok(validated.ok, JSON.stringify(validated.body));
+  assert.equal(onlyCall(calls, 'GET', `${gateway}/v1/models`).body, '');
+  const submitted = await post({ ...grokCreate, videoModel });
+  assert.ok(submitted.ok, JSON.stringify(submitted.body));
+  assert.equal(submitted.body.task.taskId, 'mock-grok-alternate');
+  assert.equal(JSON.parse(onlyCall(calls.slice(1), 'POST', grokCreateUrl).body).model, videoModel);
+});
+
+test('near-match Grok names never dispatch to either protocol', async t => {
+  const { post, calls } = await fixture(t, () => Response.json({ request_id: 'unexpected' }));
+  const res = await post({ ...grokCreate, videoModel: `${grok}-unknown` });
+  assertRejected(res, 'unlisted model');
+  assert.ok(res.status < 500);
+  assert.equal(calls.length, 0);
+});
+
+test('Grok accepts one inline PNG using image.url rather than Ark content', async t => {
+  const { post, calls } = await fixture(t, () => Response.json({ request_id: 'mock-grok-img' }));
+  const res = await post({ ...grokCreate, referenceAssets: [{ mediaType: 'image', src: pngData }] });
+  assert.ok(res.ok, JSON.stringify(res.body));
+  const body = JSON.parse(onlyCall(calls, 'POST', grokCreateUrl).body);
+  assert.deepEqual(body.image, { url: pngData });
+  assert.ok(!('content' in body));
+});
+
+test('Grok rejects multiple images and video references without a submission', async t => {
+  const { post, calls } = await fixture(t, () => Response.json({ request_id: 'unexpected' }));
+  const image = { mediaType: 'image', src: 'https://media.example.invalid/second.png' };
+  const video = { mediaType: 'video', src: grokSrc };
+  for (const refs of [
+    { sourceImageSrc: pngData, referenceAssets: [image] },
+    { referenceAssets: [video] },
+    { sourceVideoSrc: grokSrc },
+  ]) {
+    const res = await post({ ...grokCreate, ...refs });
+    assertRejected(res, JSON.stringify(refs));
+    assert.ok(res.status < 500);
+  }
+  assert.equal(calls.length, 0);
+});
+
+test('Grok done reads video.url and duration; same-id Ark polls are independent', async t => {
+  const id = 'mock-protocol-collision'; // Same key, same id: cache must also distinguish the API family.
+  const { post, calls } = await fixture(t, call => Response.json(call.url === `${tasks}/${id}`
+    ? { id, status: 'running' }
+    : { status: 'done', video: { url: grokSrc, duration: 6, respect_moderation: true } }));
+  const arkPoll = { action: 'poll', taskId: id };
+  assert.equal((await post(arkPoll)).body.task?.status, 'running');
+  onlyCall(calls, 'GET', `${tasks}/${id}`);
+  const res = await post({ ...arkPoll, videoModel: grok });
+  assert.ok(res.ok, JSON.stringify(res.body));
+  assert.equal(res.body.video?.src, grokSrc);
+  assert.equal(res.body.video.taskId, id);
+  assert.equal(res.body.video.durationSeconds, 6);
+  onlyCall(calls.slice(1), 'GET', `${grokVideos}/${id}`);
+});
+
+for (const [name, payload] of [
+  ['failed', { status: 'failed', error: { code: 'generation_failed' } }],
+  ['expired', { status: 'expired' }],
+  ['error-envelope', { error: { code: 'generation_failed' } }],
+  ['moderated', { status: 'done', video: { url: grokSrc, duration: 5, respect_moderation: false } }],
+  ['missing-url', { status: 'done', video: { duration: 5, respect_moderation: true } }],
+  ['ark-shaped', { status: 'succeeded', content: { video_url: grokSrc } }],
+]) {
+  test(`Grok poll treats ${name} as an error, not a playable result`, async t => {
+    const id = `mock-grok-${name}`;
+    const { post, calls } = await fixture(t, () => Response.json(payload));
+    assertRejected(await post({ action: 'poll', videoModel: grok, taskId: id }), name);
+    onlyCall(calls, 'GET', `${grokVideos}/${id}`);
+  });
+}
+
+test('Grok cancel reports unsupported locally; Seedance still sends DELETE', async t => {
+  const id = 'mock-cancel-protocols';
+  const { post, calls } = await fixture(t, () => new Response(null, { status: 204 }));
+  const cancel = { action: 'cancel', taskId: id };
+  const res = await post({ ...cancel, videoModel: grok });
+  assertRejected(res, 'Grok has no upstream cancellation');
+  assert.ok(res.status < 500);
+  assert.equal(calls.length, 0);
+  assert.ok((await post(cancel)).ok);
+  onlyCall(calls, 'DELETE', `${tasks}/${id}`);
+});
+
+for (const [name, reply] of [
+  ['ambiguous connection reset', () => { throw new TypeError('mock connection reset', { cause: { code: 'ECONNRESET' } }); }],
+  ['unreadable JSON', () => new Response('not JSON')],
+  ['non-Grok receipt', () => Response.json({ id: 'mock-ark-receipt' })],
+  ['error receipt with trace id', () => Response.json({ request_id: 'mock-trace-only', error: { code: 'invalid_request_error' } })],
+  ['upstream HTTP 503', () => Response.json({ error: { code: 'server_error' } }, { status: 503 })],
+]) {
+  test(`Grok create does not retry or fall back to Ark on ${name}`, async t => {
+    const { post, calls } = await fixture(t, reply);
+    assertRejected(await post(grokCreate), name);
+    onlyCall(calls, 'POST', grokCreateUrl);
+  });
+}

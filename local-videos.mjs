@@ -1,7 +1,9 @@
 import { createHmac, randomBytes } from 'node:crypto';
+import {isGrokVideo,grokBody,grokReceipt,grokResult} from './grok-video.mjs';
 
 const origin = 'https://api.one2api.top';
 const tasks = origin + '/api/v3/contents/generations/tasks';
+const grokVideos = origin + '/v1/videos';
 const models = new Map(Object.entries({
   'doubao-seedance-2-0-260128':['480p','720p','1080p'],
   'doubao-seedance-2-0-fast-260128':['480p','720p'],
@@ -17,6 +19,22 @@ const labels = {queued:'排队中',running:'生成中',failed:'生成失败',can
 const hints = {400:'请检查模型参数或素材格式。',401:'请检查视频渠道的 Key。',403:'请检查视频 Key 所属分组的权限。',404:'请核对接口、任务 ID 和创建任务时的 Key。',429:'请稍后再查询，或检查分组频率限制。',503:'渠道当前没有可用账号或暂时不可用。'};
 const pollCache = new Map(), salt = randomBytes(32);
 const ambiguous = '提交结果未确认，请先到 One2API 核对任务记录，避免重复提交。';
+function modelFamily(model) {
+  if(isGrokVideo(model)) return 'grok';
+  if(models.has(model)) return model.startsWith('MiniMax') ? 'minimax' : 'seedance';
+  throw bad(422,'请选择 One2API 文档中列出的 Seedance、MiniMaxH3 或 Grok 视频模型。');
+}
+const taskBase = family => family==='grok' ? grokVideos : tasks;
+function receiptId(j,family) {
+  if(family==='grok') {
+    try { return grokReceipt(j); }
+    catch { throw bad(502,`渠道返回 JSON，但没有可用于查询的 Grok request_id。${ambiguous}`); }
+  }
+  // On the Ark protocol an ordinary request_id is a trace id, not a task id.
+  const id=[j?.id,j?.task_id,typeof j?.request_id==='string' && /^(cgt-|main\.task_)/.test(j.request_id)?j.request_id:null].find(validId);
+  if(!id) throw bad(502,`渠道返回 JSON，但没有可用于查询的任务 ID。${ambiguous}`);
+  return id;
+}
 async function readJson(stream,limit,status,msg) {
   const chunks=[]; let n=0;
   if (!stream) throw bad(status,msg);
@@ -29,7 +47,7 @@ function httpsLink(value) {
 const imageLimit = 20*1024*1024, requestLimit = 32*1024*1024;
 function referenceUrl(kind,src,model) {
   if(typeof src==='string' && src.startsWith('data:')) {
-    if(kind!=='image' || !model.startsWith('doubao-seedance-2-0-')) throw bad(422,'此渠道当前仅为 Seedance 2.0 的图片开放本地内联；此模型或素材类型请使用 HTTPS 链接。');
+    if(kind!=='image' || !(model.startsWith('doubao-seedance-2-0-') || isGrokVideo(model))) throw bad(422,'此渠道当前仅为 Seedance 2.0 和 Grok 的图片开放本地内联；此模型或素材类型请使用 HTTPS 链接。');
     const comma=src.indexOf(','), mime=src.slice(0,comma);
     if(!['data:image/png;base64','data:image/jpeg;base64','data:image/webp;base64'].includes(mime)) throw bad(422,'本地参考图请选择 PNG、JPEG 或 WebP。');
     const encoded=src.slice(comma+1);
@@ -94,13 +112,16 @@ function normalize(j,id) {
   if(['failed','expired','cancelled'].includes(status)) {const code=errorCode(j.error?.code);throw bad(422,`视频任务${labels[status]}${code?' ('+code+')':''}。${code==='OutputAudioSensitiveContentDetected.PolicyViolation'?'生成音频未通过渠道审核。':''}`);}
   throw bad(502,'视频渠道返回了未识别的任务状态，请保留任务 ID。');
 }
-async function poll(fetcher,id,key) {
-  // Frequent UI polling shares only this credential's in-flight/read result.
-  const k=createHmac('sha256',salt).update(key).update('\0').update(id).digest('hex'), now=Date.now();
+function cacheKey(family,id,key) {
+  return createHmac('sha256',salt).update(JSON.stringify([taskBase(family),key,id])).digest('hex');
+}
+async function poll(fetcher,family,id,key) {
+  const k=cacheKey(family,id,key), now=Date.now();
   for(const [idx,v] of pollCache) if(v.until<=now) pollCache.delete(idx);
   if(pollCache.has(k)) return pollCache.get(k).promise;
   if(pollCache.size>=1024) throw bad(429,'本机查询过多，请稍后再试。');
-  const promise=request(fetcher,tasks+'/'+encodeURIComponent(id),key).then(j=>normalize(j,id));
+  const promise=request(fetcher,taskBase(family)+'/'+encodeURIComponent(id),key)
+    .then(async j=>family==='grok'?await grokResult(j,id,{fetcher,key}):normalize(j,id));
   pollCache.set(k,{until:now+30000,promise});return promise;
 }
 export async function videoRoute(req,res,sendJson,upstreamFetch=fetch) {
@@ -114,25 +135,27 @@ export async function videoRoute(req,res,sendJson,upstreamFetch=fetch) {
     if(!b || typeof b!=='object') throw bad(400,'视频请求格式错误。');
     const key=b.videoApiKey?.trim?.(),model=b.videoModel?.trim?.();
     if(![origin,origin+'/v1',origin+'/v3',origin+'/api/v3'].includes(String(b.videoBaseUrl??'').trim().replace(/\/+$/,''))) throw bad(422,'视频渠道地址须为 https://api.one2api.top 或其 /v1、/v3、/api/v3 前缀。');
-    if(!models.has(model)) throw bad(422,'请选择 One2API 文档中列出的 Seedance 或 MiniMaxH3 视频模型。');
+    const family=modelFamily(model);
     if(!key||key.length>4096||/[\r\n]/.test(key)) throw bad(422,'请设置视频渠道的 Key。');
     let result;
     switch(b.action) {
       case 'validate': {const j=await request(upstreamFetch,origin+'/v1/models',key);if(!Array.isArray(j?.data)||!j.data.some(x=>x?.id===model)) throw bad(422,'视频 Key 的模型列表中未列出所选型号，请核对视频渠道分组。'); result={ok:true};break;}
-      case 'create': {const j=await request(upstreamFetch,tasks,key,'POST',createBody(b,model));
-        // An ordinary request_id is for tracing, not polling. Only accept that alias for documented task prefixes.
-        const id=[j?.id,j?.task_id,/^(cgt-|main\.task_)/.test(j?.request_id??'')?j.request_id:null].find(validId);
-        if(!id) throw bad(502,`渠道返回 JSON，但没有可用于查询的任务 ID。${ambiguous}`);
+      case 'create': {
+        const grok=family==='grok';
+        const data=grok?grokBody(b,model,referenceUrl):createBody(b,model);
+        const j=await request(upstreamFetch,grok?grokVideos+'/generations':tasks,key,'POST',data);
+        const id=receiptId(j,family);
         result={task:{taskId:id,status:'queued',statusText:'已提交'}};break;}
-      case 'poll': if(!validId(b.taskId)) throw bad(422,'视频任务 ID 格式错误。');result=await poll(upstreamFetch,b.taskId,key);break;
+      case 'poll': if(!validId(b.taskId)) throw bad(422,'视频任务 ID 格式错误。');result=await poll(upstreamFetch,family,b.taskId,key);break;
       case 'cancel': {
-        if(model.startsWith('MiniMax')) throw bad(400,'MiniMaxH3 不支持取消，原任务继续执行，成功后按渠道规则计费。');
+        if(family==='grok') throw bad(400,'Grok 不支持取消，原任务继续执行。');
+        if(family==='minimax') throw bad(400,'MiniMaxH3 不支持取消，原任务继续执行，成功后按渠道规则计费。');
         if(!validId(b.taskId)) throw bad(422,'视频任务 ID 格式错误。');
         await request(upstreamFetch,tasks+'/'+encodeURIComponent(b.taskId),key,'DELETE');
-        pollCache.delete(createHmac('sha256',salt).update(key).update('\0').update(b.taskId).digest('hex'));
+        pollCache.delete(cacheKey(family,b.taskId,key));
         result={ok:true,task:{taskId:b.taskId,statusText:'取消请求已受理；请查询最终状态'}};break;
       }
-      case 'capabilities': result={provider:{label:'One2API 视频生成',supports:{referenceImages:model!==textOnly,referenceVideos:model!==textOnly}}};break;
+      case 'capabilities': result={provider:{label:'One2API 视频生成',supports:{referenceImages:model!==textOnly,referenceVideos:family!=='grok' && model!==textOnly}}};break;
       default: throw bad(422,'未接入此视频操作。');
     }
     return sendJson(res,result,200);

@@ -310,6 +310,9 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  const grokMedia = pathname.match(/^\/canvas-assets\/grok\/([0-9a-f]{64}\.mp4)$/);
+  if (grokMedia) { const {serveGrokMedia}=await import('./grok-video.mjs'); return serveGrokMedia(req,res,grokMedia[1]); }
+
   if (pathname === '/api/models') {
     if (req.method === 'OPTIONS') {
       res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST,OPTIONS' });
