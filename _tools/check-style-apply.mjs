@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import puppeteer from 'puppeteer-core';
 
-const origin = 'http://127.0.0.1:8899';
+const origin = process.env.HUABAN_TEST_ORIGIN || 'http://127.0.0.1:8899';
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/, 'Test origin must be local');
 const { items } = JSON.parse(await readFile(new URL('../_api/style-library.all.json', import.meta.url)));
 const sample = items.find(item => item.source === '公共风格库' && item.promptPreview?.endsWith('…'));
 assert.ok(sample, 'Expected a public style with a truncated preview');

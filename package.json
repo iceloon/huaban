@@ -1,0 +1,21 @@
+{
+  "name": "huaban-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sub2API local AI canvas — reconstructed client and local BYOK adapters",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node serve.mjs",
+    "dev": "npm run build && node serve.mjs",
+    "test": "node --test _tools/seedream.test.mjs _tools/test-local-videos.mjs _tools/style-details.test.mjs tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "acorn": "8.15.0",
+    "esbuild": "0.25.12",
+    "prettier": "3.6.2"
+  }
+}

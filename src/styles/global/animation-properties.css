@@ -1,0 +1,137 @@
+@property --tw-animation-delay {
+  syntax:"*";
+  inherits:false;
+  initial-value:0s
+}
+@property --tw-animation-direction {
+  syntax:"*";
+  inherits:false;
+  initial-value:normal
+}
+@property --tw-animation-duration {
+  syntax:"*";
+  inherits:false
+}
+@property --tw-animation-fill-mode {
+  syntax:"*";
+  inherits:false;
+  initial-value:none
+}
+@property --tw-animation-iteration-count {
+  syntax:"*";
+  inherits:false;
+  initial-value:1
+}
+@property --tw-enter-blur {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+@property --tw-enter-opacity {
+  syntax:"*";
+  inherits:false;
+  initial-value:1
+}
+@property --tw-enter-rotate {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+@property --tw-enter-scale {
+  syntax:"*";
+  inherits:false;
+  initial-value:1
+}
+@property --tw-enter-translate-x {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+@property --tw-enter-translate-y {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+@property --tw-exit-blur {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+@property --tw-exit-opacity {
+  syntax:"*";
+  inherits:false;
+  initial-value:1
+}
+@property --tw-exit-rotate {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+@property --tw-exit-scale {
+  syntax:"*";
+  inherits:false;
+  initial-value:1
+}
+@property --tw-exit-translate-x {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+@property --tw-exit-translate-y {
+  syntax:"*";
+  inherits:false;
+  initial-value:0
+}
+@property --scroll-fade-t {
+  syntax:"<length-percentage>";
+  inherits:false;
+  initial-value:0
+}
+@property --scroll-fade-b {
+  syntax:"<length-percentage>";
+  inherits:false;
+  initial-value:0
+}
+@property --scroll-fade-s {
+  syntax:"<length-percentage>";
+  inherits:false;
+  initial-value:0
+}
+@property --scroll-fade-e {
+  syntax:"<length-percentage>";
+  inherits:false;
+  initial-value:0
+}
+@property --scroll-fade-mask {
+  syntax:"*";
+  inherits:false
+}
+@property --shimmer-angle {
+  syntax:"<angle>";
+  inherits:true;
+  initial-value:20deg
+}
+@property --shimmer-image {
+  syntax:"*";
+  inherits:false
+}
+@property --shimmer-text-fill {
+  syntax:"*";
+  inherits:false
+}
+@media (prefers-reduced-motion:reduce) {
+  .shimmer {
+    -webkit-text-fill-color:currentColor;
+    background-image:none;
+    animation:none
+  }
+}
+button[aria-label="Open Next.js Dev Tools"],nextjs-portal {
+  display:none!important
+}
+@font-face {
+  font-family:tldraw_draw;
+  src:url(/fonts/PingFangQiaoMuTi.ttf)format("truetype"),local(PingFang QiaoMuTi),local(平方乔木体),local(PingFangQiaoMuTi);
+  font-display:swap;
+  unicode-range:u+3000-303f,u+3400-4dbf,u+4e00-9fff,u+f900-faff,u+ff00-ffef
+}

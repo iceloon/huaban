@@ -1,6 +1,19 @@
 # Sub2API
 
-本地运行的 AI 画板，基于 asaicv.com 的前端静态快照和本地 Node.js 适配层。支持画布项目、风格库、文本、图片与视频渠道。仓库包含浏览器运行所用的前端包，而非原站的未编译源码。
+本地运行的 AI 画板，支持项目、风格库和独立的文本、图片、视频渠道。**本分支是从发行版重建的可编辑源码工程，不是 asaicv.com 的原始 Next.js/TypeScript 仓库。** 旧镜像版保留在 [历史版本 `6af9317`](https://github.com/iceloon/huaban/tree/6af9317)。
+
+## 开发从哪里开始？
+
+| 想修改什么 | 源码入口 |
+| --- | --- |
+| 工作空间选择、重新授权、风格分类与搜索界面 | [WorkspaceChooser.jsx](src/components/WorkspaceChooser.jsx)、[StyleLibraryFilters.jsx](src/components/StyleLibraryFilters.jsx) |
+| 风格详情、提示词和参考图如何带入画板 | [style-catalog.mjs](src/features/style-catalog.mjs)、[style-prompt.mjs](src/features/style-prompt.mjs) |
+| 视频任务首次查询时间、轮询、恢复和重试 | [video-tasks.mjs](src/features/video-tasks.mjs)；创建任务与查询状态是不同操作 |
+| 项目路由、页面布局和样式 | [路由声明](src/views/routes.mjs)、[页面模板与 Flight 说明](src/views/README.md)、[CSS 入口](src/styles/entries.mjs) |
+| 画布引擎、素材库、设置、Agent 及兼容模块 | [前端源码导航](src/client/README.md)（按页面、模块编号和导出定位） |
+| 本地模型接口 | [文本](local-agent.mjs)、[图片](local-images.mjs)、[视频](local-videos.mjs)、[HTTP 入口](serve.mjs) |
+
+JSX 组件和业务模块接在实际页面上，不是演示代码。其余兼容代码从已有包按模块拆出，保留了部分短变量名、数字依赖与第三方运行时；原作者的类型、注释、文件结构和远端后端实现没有随网页发布。构建从 `src/` 生成 `dist/`，不读取历史提交、不下载原站页面，也不需要模型 Key。
 
 ## 界面预览
 
@@ -24,15 +37,23 @@
 使用 Node.js 24，在仓库根目录执行：
 
 ```sh
-node serve.mjs 8899
+npm ci
+npm run build
+npm start               # 默认 http://127.0.0.1:8899
 ```
+
+修改源码后重新运行 `npm run build` 并刷新浏览器；修改服务端代码后还需重启服务。`dist/` 是本地构建目录，不应提交。仓库保留风格素材、字体及本地接口适配器。
 
 打开 `http://127.0.0.1:8899`，选择工作目录，在画板设置中分别填写自己的文本、图片和视频渠道。服务面向本机使用，不要直接暴露到公网。项目与渠道配置不随代码分发。风格首次应用时需要联网读取完整提示词，成功后缓存到本地。
 
 ## 测试
 
 ```sh
-node --test _tools/seedream.test.mjs _tools/test-local-videos.mjs _tools/style-details.test.mjs
+npm run build && npm test
+
+# 可选：用独立 Chrome 配置和模拟详情接口检查跨页面风格应用
+npm ci --prefix _tools
+CHROME_BIN=/path/to/chrome node _tools/check-source-ui.mjs
 ```
 
 以上测试使用模拟渠道，不需要真实 Key。请勿将密钥、运行日志、网络抓包、浏览器数据或私人生成素材加入版本控制。

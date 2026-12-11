@@ -1,0 +1,23 @@
+// Webpack 84344
+const factory = (e, t, r) => {
+  "use strict";
+  function n() {
+    throw Error(
+      "`forbidden()` is experimental and only allowed to be enabled when `experimental.authInterrupts` is enabled.",
+    );
+  }
+  (Object.defineProperty(t, "__esModule", { value: !0 }),
+    Object.defineProperty(t, "forbidden", {
+      enumerable: !0,
+      get: function () {
+        return n;
+      },
+    }),
+    r(87016).HTTP_ERROR_FALLBACK_ERROR_CODE,
+    ("function" == typeof t.default || ("object" == typeof t.default && null !== t.default)) &&
+      void 0 === t.default.__esModule &&
+      (Object.defineProperty(t.default, "__esModule", { value: !0 }),
+      Object.assign(t.default, t),
+      (e.exports = t.default)));
+};
+export default factory;

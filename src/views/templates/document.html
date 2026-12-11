@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html data-dpl-id="{{deployment}}" lang="{{lang}}" class="{{htmlClass}}" style="color-scheme:{{scheme}}">
+  <head>
+    <meta charSet="utf-8"/>
+    <meta name="viewport" content="{{viewport}}"/>
+    {{fontPreloads}}
+    {{styleLinks}}
+    <link rel="preload" as="script" fetchPriority="low" href="{{webpack}}"/>
+    {{headScripts}}
+    <meta name="theme-color" content="{{themeColor}}"/>
+    <meta name="color-scheme" content="{{scheme}}"/>
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}"/>
+    {{icons}}
+    <meta name="next-size-adjust" content=""/>
+    <script src="{{polyfills}}" noModule=""></script>
+  </head>
+  <body class="{{bodyClass}}">
+    <div hidden=""><!--$--><!--/$--></div>
+    {{workspaceMarker}}
+    {{firstRun}}
+    <!--$--><!--/$-->
+    <script src="{{webpack}}" id="_R_" async=""></script>
+    <script>(self.__next_f=self.__next_f||[]).push([0])</script>
+    <script>self.__next_f.push({{bootstrapData}})</script>
+  </body>
+</html>

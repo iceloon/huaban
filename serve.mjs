@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// asaicv.com 本地镜像服务器
+// Sub2API 本地画板：源码构建后的同源 HTTP 服务
 // 用法: node serve.mjs [端口]  (默认 8899)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -8,6 +8,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const WEB = path.join(ROOT, 'dist');
+if (!fs.existsSync(path.join(WEB, '.huaban-build'))) {
+  console.error('未找到构建结果。请先运行 npm ci && npm run build。');
+  process.exit(1);
+}
 const PORT = Number(process.argv[2] || 8899);
 
 const MIME = {
@@ -209,7 +214,7 @@ async function proxyModels(req, res) {
 }
 
 // ---------- 动态项目画板路由 /projects/<id> ----------
-const PROJECT_RE = /^\/projects\/([^/]+)\/?$/;
+const PROJECT_RE = /^\/projects\/([A-Za-z0-9_-]{1,160})\/?$/;
 const PROJECT_PH = '__PROJECT_ID__';
 
 // 项目 ID 模板化：把占位符换成本次请求的真实 ID
@@ -218,7 +223,7 @@ function renderTemplate(text, id) {
 }
 
 function serveProjectHtml(id, res) {
-  const fp = path.join(ROOT, '_canvas/canvas.template.html');
+  const fp = path.join(WEB, '_canvas/canvas.template.html');
   return fsp.readFile(fp, 'utf8').then((html) => {
     let out = renderTemplate(html, id);
     if (!out.includes('__rsc_mpa_shim')) {
@@ -231,7 +236,7 @@ function serveProjectHtml(id, res) {
 }
 
 function serveProjectRsc(id, res) {
-  const fp = path.join(ROOT, '_rsc/project.__ID__.txt');
+  const fp = path.join(WEB, '_rsc/project.__ID__.txt');
   return fsp.readFile(fp, 'utf8').then((txt) => {
     const buf = Buffer.from(renderTemplate(txt, id), 'utf8');
     res.writeHead(200, { 'content-type': 'text/x-component', 'content-length': buf.length, 'cache-control': 'no-store',
@@ -244,7 +249,7 @@ function serveProjectRsc(id, res) {
 let RSC_INDEX = null;
 function rscIndex() {
   if (!RSC_INDEX) {
-    try { RSC_INDEX = JSON.parse(fs.readFileSync(path.join(ROOT, '_rsc/index.json'), 'utf8')); }
+    try { RSC_INDEX = JSON.parse(fs.readFileSync(path.join(WEB, '_rsc/index.json'), 'utf8')); }
     catch { RSC_INDEX = {}; }
   }
   return RSC_INDEX;
@@ -274,7 +279,7 @@ function serveRsc(pathname, searchParams, res) {
     res.writeHead(200, { 'content-type': 'text/x-component', 'cache-control': 'no-store' });
     return res.end('0:null\n');
   }
-  const body = fs.readFileSync(path.join(ROOT, '_rsc', entry.file));
+  const body = fs.readFileSync(path.join(WEB, '_rsc', entry.file));
   res.writeHead(200, {
     'content-type': 'text/x-component',
     'content-length': body.length,
@@ -286,7 +291,11 @@ function serveRsc(pathname, searchParams, res) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
-  let pathname = decodeURIComponent(url.pathname);
+  let pathname;
+  try { pathname = decodeURIComponent(url.pathname); } catch { res.writeHead(400); return res.end(); }
+  if (pathname.includes('\\') || pathname.includes('\0') || pathname.split('/').some(part => part.startsWith('.'))) {
+    res.writeHead(404); return res.end();
+  }
 
   // Next.js 客户端导航 / 预取：必须返回 RSC，否则导航中断（表现为点了没反应）
   if (url.searchParams.has('_rsc') || req.headers['rsc'] === '1' || req.headers['next-router-prefetch']) {
@@ -318,7 +327,7 @@ const server = http.createServer(async (req, res) => {
     '/projects?tab=settings': 'projects/settings.html',
   };
   if (ROUTE_HTML[routeKey]) {
-    const fp = path.join(ROOT, ROUTE_HTML[routeKey]);
+    const fp = path.join(WEB, ROUTE_HTML[routeKey]);
     const s = await fsp.stat(fp).catch(() => null);
     if (s) return sendHtml(fp, res);
   }
@@ -328,28 +337,37 @@ const server = http.createServer(async (req, res) => {
   if (pm2) return serveProjectHtml(pm2[1], res);
 
   // 静态文件与路由目录 fallback
-  let filePath = path.join(ROOT, pathname);
-  if (!filePath.startsWith(ROOT)) { res.writeHead(403); return res.end('forbidden'); }
+  // Public assets stay in one place, outside dist/; never serve repository files.
+  const media = /^\/(?:brand|contact|fonts|provider-logos|style-library)\//.test(pathname)
+    || /^\/canvas-assets\/generated\/[a-f0-9-]+\.(?:png|jpg|jpeg|webp)$/i.test(pathname)
+    || ['/favicon.ico', '/project-default-bg.png'].includes(pathname);
+  const publicRoot = media ? ROOT : WEB;
+  let filePath = path.join(publicRoot, pathname);
+  if (filePath !== publicRoot && !filePath.startsWith(publicRoot + path.sep)) { res.writeHead(403); return res.end('forbidden'); }
 
   try {
     let st = await fsp.stat(filePath).catch(() => null);
     if (st?.isDirectory()) { filePath = path.join(filePath, 'index.html'); st = await fsp.stat(filePath).catch(() => null); }
     if (!st && !path.extname(pathname)) {
       // 路由 fallback：/xxx -> xxx/index.html 或 xxx.html
-      for (const cand of [path.join(ROOT, pathname + '.html'), path.join(ROOT, pathname, 'index.html')]) {
+      for (const cand of [path.join(WEB, pathname + '.html'), path.join(WEB, pathname, 'index.html')]) {
         const s2 = await fsp.stat(cand).catch(() => null);
         if (s2) { filePath = cand; st = s2; break; }
       }
     }
     if (!st) {
       // 最终兜底：返回首页（Next.js 客户端会自己路由/显示 404）
-      const idx = path.join(ROOT, 'index.html');
+      const idx = path.join(WEB, 'index.html');
       const s3 = await fsp.stat(idx).catch(() => null);
       if (s3 && !path.extname(pathname)) { filePath = idx; st = s3; }
     }
     if (!st) {
       res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
       return res.end('404 Not Found: ' + pathname);
+    }
+    // A few compatibility filenames in the captured release were literal 404 bodies.
+    if (pathname.startsWith('/_next/static/chunks/') && st.size === 9 && (await fsp.readFile(filePath, 'utf8')) === 'Not Found') {
+      res.writeHead(404, { 'content-type': 'text/plain' }); return res.end('Not Found');
     }
     const ext = path.extname(filePath).toLowerCase();
     const type = MIME[ext] || 'application/octet-stream';
@@ -359,7 +377,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, {
       'content-type': type,
       'content-length': stat2.size,
-      'cache-control': 'public, max-age=31536000, immutable',
+      'cache-control': media ? 'public, max-age=86400' : 'no-cache',
     });
     fs.createReadStream(filePath).pipe(res);
   } catch (e) {
@@ -368,31 +386,10 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-// 端口被占用时自动顺延，最多试 20 个
-let attempts = 0;
-
-function listen(port) {
-  const onError = (err) => {
-    server.removeListener('listening', onListening);
-    if (err.code === 'EADDRINUSE' && attempts < 20) {
-      attempts++;
-      const next = port + 1;
-      console.warn(`端口 ${port} 已被占用，改用 ${next} …`);
-      setTimeout(() => listen(next), 60);
-    } else {
-      console.error('启动失败:', err.message);
-      process.exit(1);
-    }
-  };
-  const onListening = () => {
-    server.removeListener('error', onError);
-    const actual = server.address().port;
-    console.log(`asaicv 本地镜像: http://127.0.0.1:${actual}/`);
-    console.log(`根目录: ${ROOT}`);
-  };
-  server.once('error', onError);
-  server.once('listening', onListening);
-  server.listen(port, '127.0.0.1');
-}
-
-listen(PORT);
+server.once('error', (error) => {
+  console.error(`启动失败：${error.message}`);
+  process.exitCode = 1;
+});
+server.listen(PORT, '127.0.0.1', () => {
+  console.log(`Sub2API 画板: http://127.0.0.1:${server.address().port}/`);
+});

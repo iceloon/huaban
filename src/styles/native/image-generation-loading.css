@@ -1,0 +1,150 @@
+.image-generation-loading-card_card__fp8z7 {
+  --asui-generation-active:#a3fe44;
+  --asui-generation-neutral:#52525b;
+  position:absolute;
+  z-index:5;
+  inset:0;
+  overflow:hidden;
+  border-radius:inherit;
+  background:#111214;
+  color:#d4d4d8;
+  pointer-events:none
+}
+.image-generation-loading-card_backdrop__0EAF4 {
+  position:absolute;
+  inset:0;
+  opacity:.34;
+  background-color:#111214;
+  background-image:radial-gradient(circle at center,rgb(163 254 68/20%),transparent 58%),radial-gradient(circle,rgb(113 113 122/62%) 1px,transparent 1.2px);
+  background-position:50%,50%;
+  background-size:auto,9px 9px;
+  transition:opacity .24s ease
+}
+.image-generation-loading-card_status__WSQmK {
+  display:grid;
+  position:absolute;
+  z-index:2;
+  inset:0;
+  align-content:center;
+  justify-items:center;
+  gap:7px;
+  background:linear-gradient(145deg,rgb(25 28 25/62%),rgb(7 8 9/78%));
+  padding:20px;
+  color:#f3f5ef;
+  text-align:center;
+  backdrop-filter:blur(18px) saturate(.72)
+}
+.image-generation-loading-card_icon__X1eJX {
+  display:grid;
+  width:38px;
+  height:38px;
+  margin-bottom:3px;
+  place-items:center;
+  border:1px solid rgb(163 254 68/24%);
+  border-radius:12px;
+  background:rgb(163 254 68/8%);
+  color:var(--asui-generation-active)
+}
+.image-generation-loading-card_spinner__FmDS4 {
+  animation:image-generation-loading-card_generation-spinner__EbdSX .9s linear infinite
+}
+.image-generation-loading-card_status__WSQmK strong {
+  font-size:13px;
+  font-weight:620
+}
+.image-generation-loading-card_status__WSQmK p {
+  max-width:92%;
+  margin:0;
+  overflow:hidden;
+  color:#a7aaa3;
+  font-size:10px;
+  line-height:1.45;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+.image-generation-loading-card_progress__C9jUd {
+  display:flex;
+  width:min(190px,78%);
+  align-items:center;
+  margin-top:6px
+}
+.image-generation-loading-card_progress__C9jUd i {
+  display:block;
+  height:5px;
+  flex:1;
+  overflow:hidden;
+  border-radius:999px;
+  background:rgb(255 255 255/10%)
+}
+.image-generation-loading-card_progress__C9jUd i span {
+  display:block;
+  width:42%;
+  height:100%;
+  border-radius:inherit;
+  background:var(--asui-generation-active);
+  box-shadow:0 0 14px rgb(163 254 68/36%);
+  animation:image-generation-loading-card_generation-progress-indeterminate__ND_la 1.15s ease-in-out infinite
+}
+.image-generation-loading-card_elapsed__svBqT {
+  color:#777b75;
+  font-family:var(--font-geist-mono),ui-monospace,monospace;
+  font-size:9px;
+  line-height:1.4;
+  font-variant-numeric:tabular-nums
+}
+.image-generation-loading-card_generatedImage__BSBw0 {
+  position:absolute;
+  z-index:3;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  animation:image-generation-loading-card_generated-image-reveal__oc5AA .9s cubic-bezier(.4,0,.2,1) both
+}
+.image-generation-loading-card_card__fp8z7[data-phase=revealing] .image-generation-loading-card_backdrop__0EAF4 {
+  opacity:0
+}
+@keyframes image-generation-loading-card_generation-spinner__EbdSX {
+  to {
+    transform:rotate(1turn)
+  }
+}
+@keyframes image-generation-loading-card_generation-progress-indeterminate__ND_la {
+  0% {
+    transform:translateX(-120%)
+  }
+  55% {
+    transform:translateX(95%)
+  }
+  to {
+    transform:translateX(240%)
+  }
+}
+@keyframes image-generation-loading-card_generated-image-reveal__oc5AA {
+  0% {
+    opacity:.2;
+    filter:blur(12px);
+    clip-path:circle(0 at 50% 50%);
+    transform:scale(1.035)
+  }
+  to {
+    opacity:1;
+    filter:blur(0);
+    clip-path:circle(76% at 50% 50%);
+    transform:scale(1)
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .image-generation-loading-card_generatedImage__BSBw0,.image-generation-loading-card_progress__C9jUd i span,.image-generation-loading-card_spinner__FmDS4 {
+    animation:none
+  }
+  .image-generation-loading-card_progress__C9jUd i span {
+    transform:translateX(70%)
+  }
+  .image-generation-loading-card_generatedImage__BSBw0 {
+    opacity:1;
+    filter:none;
+    clip-path:none;
+    transform:none
+  }
+}

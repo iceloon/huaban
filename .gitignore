@@ -15,6 +15,9 @@ _verify*/
 canvas-assets/
 _api/style-details/
 workspace*/
+# The authored workspace UI (not user projects/OPFS data).
+!/src/styles/workspace/
+!/src/client/modules/workspace/
 user-data*/
 *.har
 *.log
@@ -22,3 +25,5 @@ user-data*/
 *.db
 .DS_Store
 node_modules/
+/dist/
+/.build-*/

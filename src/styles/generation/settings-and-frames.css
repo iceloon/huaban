@@ -1,0 +1,705 @@
+.generation-panel-settings-popover {
+  width:304px
+}
+.generation-panel-setting-group {
+  border-style:var(--tw-border-style);
+  padding-inline:calc(var(--spacing) * 2);
+  padding-block:calc(var(--spacing) * 1.5);
+  border-width:0
+}
+.generation-panel-setting-group legend {
+  margin-bottom:calc(var(--spacing) * 1.5);
+  color:#909097;
+  font-size:10px
+}
+.generation-panel-ratio-grid,.generation-panel-segments {
+  gap:var(--spacing);
+  display:grid
+}
+.generation-panel-segments {
+  grid-template-columns:repeat(4,minmax(0,1fr))
+}
+.generation-panel-segments--three {
+  grid-template-columns:repeat(3,minmax(0,1fr))
+}
+.generation-panel-ratio-grid {
+  grid-template-columns:repeat(5,minmax(0,1fr))
+}
+.generation-panel-ratio-grid button,.generation-panel-segments button {
+  height:calc(var(--spacing) * 7);
+  border-style:var(--tw-border-style);
+  border-width:1px;
+  border-color:#ffffff12
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-ratio-grid button,.generation-panel-segments button {
+    border-color:color-mix(in oklab,var(--color-white) 7%,transparent)
+  }
+}
+.generation-panel-ratio-grid button,.generation-panel-segments button {
+  background-color:#ffffff06
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-ratio-grid button,.generation-panel-segments button {
+    background-color:color-mix(in oklab,var(--color-white) 2.5%,transparent)
+  }
+}
+.generation-panel-ratio-grid button,.generation-panel-segments button {
+  padding-inline:var(--spacing);
+  color:#a4a4ab;
+  transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;
+  transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration:var(--tw-duration,var(--default-transition-duration));
+  --tw-outline-style:none;
+  outline-style:none;
+  font-size:10px
+}
+@media (hover:hover) {
+  :is(.generation-panel-segments button,.generation-panel-ratio-grid button):hover {
+    border-color:#ffffff26
+  }
+  @supports (color:color-mix(in lab,red,red)) {
+    :is(.generation-panel-segments button,.generation-panel-ratio-grid button):hover {
+      border-color:color-mix(in oklab,var(--color-white) 15%,transparent)
+    }
+  }
+  :is(.generation-panel-segments button,.generation-panel-ratio-grid button):hover {
+    background-color:#ffffff0f
+  }
+  @supports (color:color-mix(in lab,red,red)) {
+    :is(.generation-panel-segments button,.generation-panel-ratio-grid button):hover {
+      background-color:color-mix(in oklab,var(--color-white) 6%,transparent)
+    }
+  }
+  :is(.generation-panel-segments button,.generation-panel-ratio-grid button):hover {
+    color:var(--color-white)
+  }
+}
+:is(.generation-panel-segments button,.generation-panel-ratio-grid button):focus-visible {
+  border-color:var(--primary)
+}
+@supports (color:color-mix(in lab,red,red)) {
+  :is(.generation-panel-segments button,.generation-panel-ratio-grid button):focus-visible {
+    border-color:color-mix(in oklab,var(--primary) 45%,transparent)
+  }
+}
+.generation-panel-ratio-grid button,.generation-panel-segments button {
+  border-radius:6px
+}
+.generation-panel-ratio-grid button.is-selected,.generation-panel-segments button.is-selected {
+  border-color:var(--primary)
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-ratio-grid button.is-selected,.generation-panel-segments button.is-selected {
+    border-color:color-mix(in oklab,var(--primary) 45%,transparent)
+  }
+}
+.generation-panel-ratio-grid button.is-selected,.generation-panel-segments button.is-selected {
+  background-color:var(--primary)
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-ratio-grid button.is-selected,.generation-panel-segments button.is-selected {
+    background-color:color-mix(in oklab,var(--primary) 12%,transparent)
+  }
+}
+.generation-panel-ratio-grid button.is-selected,.generation-panel-segments button.is-selected {
+  color:var(--primary)
+}
+.generation-panel-setting-row,.generation-panel-transparent-row {
+  margin-inline:calc(var(--spacing) * 2);
+  min-height:calc(var(--spacing) * 11);
+  justify-content:space-between;
+  align-items:center;
+  gap:calc(var(--spacing) * 3);
+  border-top:1px var(--tw-border-style);
+  border-color:#ffffff12;
+  display:flex
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-setting-row,.generation-panel-transparent-row {
+    border-color:color-mix(in oklab,var(--color-white) 7%,transparent)
+  }
+}
+.generation-panel-setting-row,.generation-panel-transparent-row {
+  padding-inline:0;
+  padding-block:calc(var(--spacing) * 2);
+  text-align:left;
+  width:calc(100% - 1rem)
+}
+.generation-panel-setting-row>span,.generation-panel-transparent-row>span {
+  flex-direction:column;
+  min-width:0;
+  display:flex
+}
+.generation-panel-setting-row strong,.generation-panel-transparent-row strong {
+  --tw-font-weight:var(--font-weight-medium);
+  font-size:11px;
+  font-weight:var(--font-weight-medium);
+  color:#dedee1
+}
+.generation-panel-setting-row small,.generation-panel-transparent-row small {
+  color:#7f7f87;
+  font-size:9px
+}
+.generation-panel-stepper {
+  height:calc(var(--spacing) * 7);
+  border-style:var(--tw-border-style);
+  border-width:1px;
+  border-color:#ffffff1a;
+  flex-shrink:0;
+  grid-template-columns:26px 28px 26px;
+  display:grid;
+  overflow:hidden
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-stepper {
+    border-color:color-mix(in oklab,var(--color-white) 10%,transparent)
+  }
+}
+.generation-panel-stepper {
+  background-color:#0000001a
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-stepper {
+    background-color:color-mix(in oklab,var(--color-black) 10%,transparent)
+  }
+}
+.generation-panel-stepper {
+  border-radius:7px
+}
+.generation-panel-stepper button,.generation-panel-stepper output {
+  justify-content:center;
+  align-items:center;
+  font-size:11px;
+  display:flex
+}
+.generation-panel-stepper button {
+  color:#aaaaaf;
+  transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;
+  transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration:var(--tw-duration,var(--default-transition-duration))
+}
+@media (hover:hover) {
+  .generation-panel-stepper button:hover {
+    background-color:#ffffff12
+  }
+  @supports (color:color-mix(in lab,red,red)) {
+    .generation-panel-stepper button:hover {
+      background-color:color-mix(in oklab,var(--color-white) 7%,transparent)
+    }
+  }
+  .generation-panel-stepper button:hover {
+    color:var(--color-white)
+  }
+}
+.generation-panel-stepper button:disabled {
+  cursor:not-allowed;
+  opacity:.3
+}
+.generation-panel-stepper output {
+  border-inline-style:var(--tw-border-style);
+  border-inline-width:1px;
+  border-color:#ffffff12
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-stepper output {
+    border-color:color-mix(in oklab,var(--color-white) 7%,transparent)
+  }
+}
+.generation-panel-stepper output {
+  color:#eeeeef
+}
+.generation-panel-transparent-row {
+  border-right-style:var(--tw-border-style);
+  border-right-width:0;
+  border-bottom-style:var(--tw-border-style);
+  border-bottom-width:0;
+  border-left-style:var(--tw-border-style);
+  --tw-outline-style:none;
+  background-color:#0000;
+  border-left-width:0;
+  outline-style:none
+}
+.generation-panel-transparent-row:disabled {
+  cursor:not-allowed;
+  opacity:.45
+}
+.generation-panel-transparent-row>i {
+  height:18px;
+  width:calc(var(--spacing) * 8);
+  background-color:#ffffff1a;
+  border-radius:3.40282e+38px;
+  flex-shrink:0;
+  position:relative
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-transparent-row>i {
+    background-color:color-mix(in oklab,var(--color-white) 10%,transparent)
+  }
+}
+.generation-panel-transparent-row>i {
+  transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;
+  transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration:var(--tw-duration,var(--default-transition-duration))
+}
+.generation-panel-transparent-row>i>b {
+  top:calc(var(--spacing) * .5);
+  left:calc(var(--spacing) * .5);
+  width:calc(var(--spacing) * 3.5);
+  height:calc(var(--spacing) * 3.5);
+  transition-property:transform,translate,scale,rotate;
+  transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration:var(--tw-duration,var(--default-transition-duration));
+  background-color:#9a9aa1;
+  border-radius:3.40282e+38px;
+  position:absolute
+}
+.generation-panel-transparent-row[aria-checked=true]>i {
+  background-color:var(--primary)
+}
+.generation-panel-transparent-row[aria-checked=true]>i>b {
+  --tw-translate-x:calc(var(--spacing) * 3.5);
+  translate:var(--tw-translate-x) var(--tw-translate-y);
+  background-color:var(--primary-foreground)
+}
+.generation-panel-frame-row {
+  margin-top:calc(var(--spacing) * 2);
+  border-top-style:var(--tw-border-style);
+  border-top-width:1px;
+  border-color:var(--sidebar-border);
+  min-width:0;
+  padding-top:calc(var(--spacing) * 2);
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  display:grid
+}
+.generation-panel-frame-slot {
+  align-items:center;
+  gap:calc(var(--spacing) * 2);
+  min-width:0;
+  min-height:48px;
+  padding-inline:calc(var(--spacing) * 2);
+  transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;
+  transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration:var(--tw-duration,var(--default-transition-duration));
+  grid-template-columns:64px minmax(0,1fr) auto;
+  display:grid
+}
+.generation-panel-frame-slot+.generation-panel-frame-slot {
+  border-left-style:var(--tw-border-style);
+  border-left-width:1px;
+  border-color:var(--sidebar-border)
+}
+.generation-panel-frame-slot.is-picking {
+  background-color:var(--primary)
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-frame-slot.is-picking {
+    background-color:color-mix(in oklab,var(--primary) 6%,transparent)
+  }
+}
+.generation-panel-frame-slot.is-picking {
+  box-shadow:inset 0 0 0 1px #a3fe442e
+}
+.generation-panel-frame-preview {
+  height:calc(var(--spacing) * 10);
+  width:calc(var(--spacing) * 16);
+  border-style:var(--tw-border-style);
+  border-width:1px;
+  border-color:#ffffff1a;
+  flex-shrink:0;
+  justify-content:center;
+  align-items:center;
+  display:flex;
+  overflow:hidden
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-frame-preview {
+    border-color:color-mix(in oklab,var(--color-white) 10%,transparent)
+  }
+}
+.generation-panel-frame-preview {
+  background-color:var(--muted)
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-frame-preview {
+    background-color:color-mix(in oklab,var(--muted) 70%,transparent)
+  }
+}
+.generation-panel-frame-preview {
+  color:var(--muted-foreground);
+  border-radius:6px;
+  font-size:9px
+}
+.generation-panel-frame-preview img {
+  object-fit:cover;
+  width:100%;
+  height:100%
+}
+.generation-panel-frame-copy {
+  gap:calc(var(--spacing) * .5);
+  flex-direction:column;
+  min-width:0;
+  display:flex
+}
+.generation-panel-frame-heading {
+  align-items:center;
+  gap:var(--spacing);
+  --tw-font-weight:var(--font-weight-medium);
+  min-width:0;
+  font-size:11px;
+  font-weight:var(--font-weight-medium);
+  color:var(--foreground);
+  display:flex
+}
+.generation-panel-frame-source {
+  border-style:var(--tw-border-style);
+  border-width:1px;
+  border-color:var(--primary)
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-frame-source {
+    border-color:color-mix(in oklab,var(--primary) 25%,transparent)
+  }
+}
+.generation-panel-frame-source {
+  background-color:var(--primary)
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-frame-source {
+    background-color:color-mix(in oklab,var(--primary) 10%,transparent)
+  }
+}
+.generation-panel-frame-source {
+  padding-inline:var(--spacing);
+  --tw-leading:1;
+  --tw-font-weight:var(--font-weight-medium);
+  font-size:9px;
+  line-height:1;
+  font-weight:var(--font-weight-medium);
+  color:var(--primary);
+  border-radius:4px;
+  padding-block:1px
+}
+.generation-panel-frame-name {
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  min-width:0;
+  color:var(--muted-foreground);
+  font-size:10px;
+  display:block;
+  overflow:hidden
+}
+.generation-panel-frame-auto {
+  height:calc(var(--spacing) * 7);
+  border-radius:calc(var(--radius) * .8);
+  border-style:var(--tw-border-style);
+  border-width:1px;
+  border-color:var(--primary);
+  align-items:center;
+  display:flex
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-frame-auto {
+    border-color:color-mix(in oklab,var(--primary) 20%,transparent)
+  }
+}
+.generation-panel-frame-auto {
+  background-color:var(--primary)
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-frame-auto {
+    background-color:color-mix(in oklab,var(--primary) 8%,transparent)
+  }
+}
+.generation-panel-frame-auto {
+  padding-inline:calc(var(--spacing) * 1.5);
+  --tw-font-weight:var(--font-weight-medium);
+  font-size:9px;
+  font-weight:var(--font-weight-medium);
+  color:var(--primary)
+}
+.generation-panel-frame-upload-error {
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  min-width:0;
+  color:var(--destructive);
+  font-size:10px;
+  display:block;
+  overflow:hidden
+}
+.generation-panel-frame-actions {
+  align-items:center;
+  gap:calc(var(--spacing) * .5);
+  flex-shrink:0;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  display:grid
+}
+.generation-panel-frame-action-placeholder,.generation-panel-frame-actions button {
+  width:calc(var(--spacing) * 7);
+  height:calc(var(--spacing) * 7)
+}
+.generation-panel-frame-actions button {
+  color:var(--muted-foreground);
+  transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;
+  transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration:var(--tw-duration,var(--default-transition-duration))
+}
+@media (hover:hover) {
+  .generation-panel-frame-actions button:hover {
+    background-color:var(--accent);
+    color:var(--accent-foreground)
+  }
+}
+.generation-panel-frame-actions button {
+  border-radius:6px
+}
+.generation-panel-frame-actions button.is-active {
+  background-color:var(--primary)
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-frame-actions button.is-active {
+    background-color:color-mix(in oklab,var(--primary) 15%,transparent)
+  }
+}
+.generation-panel-frame-actions button.is-active {
+  color:var(--primary)
+}
+.generation-panel-frame-error {
+  margin-top:var(--spacing);
+  padding-inline:calc(var(--spacing) * 2);
+  --tw-leading:calc(var(--spacing) * 4);
+  font-size:11px;
+  line-height:calc(var(--spacing) * 4);
+  color:var(--destructive)
+}
+.generation-panel-video-options {
+  margin-top:calc(var(--spacing) * 2);
+  align-items:center;
+  gap:calc(var(--spacing) * 1.5);
+  border-top-style:var(--tw-border-style);
+  min-width:0;
+  padding-top:calc(var(--spacing) * 2);
+  font-size:var(--text-xs);
+  line-height:var(--tw-leading,var(--text-xs--line-height));
+  color:var(--muted-foreground);
+  border-top-width:1px;
+  display:flex;
+  overflow:hidden
+}
+.generation-panel-video-duration {
+  height:calc(var(--spacing) * 8);
+  align-items:center;
+  gap:calc(var(--spacing) * .5);
+  border-radius:var(--radius);
+  border-style:var(--tw-border-style);
+  border-width:1px;
+  border-color:var(--input);
+  background-color:var(--background);
+  flex-shrink:0;
+  display:flex
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-video-duration {
+    background-color:color-mix(in oklab,var(--background) 40%,transparent)
+  }
+}
+.generation-panel-video-duration {
+  padding-inline:calc(var(--spacing) * 1.5);
+  white-space:nowrap
+}
+.generation-panel-video-duration input {
+  height:calc(var(--spacing) * 6);
+  width:calc(var(--spacing) * 6);
+  text-align:center;
+  font-size:var(--text-xs);
+  line-height:var(--tw-leading,var(--text-xs--line-height));
+  --tw-font-weight:var(--font-weight-medium);
+  font-weight:var(--font-weight-medium);
+  color:var(--foreground);
+  --tw-outline-style:none;
+  background-color:#0000;
+  outline-style:none
+}
+.generation-panel-video-resolution {
+  align-items:center;
+  gap:calc(var(--spacing) * .5);
+  white-space:nowrap;
+  min-width:0;
+  margin-left:auto;
+  display:flex;
+  overflow:hidden
+}
+.generation-panel-video-resolution>span {
+  flex-shrink:0
+}
+.generation-panel-video-resolution button {
+  height:calc(var(--spacing) * 7);
+  border-radius:calc(var(--radius) * .8);
+  padding-inline:calc(var(--spacing) * 1.5);
+  --tw-font-weight:var(--font-weight-medium);
+  font-size:11px;
+  font-weight:var(--font-weight-medium);
+  color:var(--muted-foreground);
+  transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;
+  transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration:var(--tw-duration,var(--default-transition-duration));
+  flex-shrink:0
+}
+@media (hover:hover) {
+  .generation-panel-video-resolution button:hover {
+    background-color:var(--accent);
+    color:var(--accent-foreground)
+  }
+}
+.generation-panel-video-resolution button.is-active {
+  background-color:var(--primary);
+  color:var(--primary-foreground)
+}
+.generation-panel-video-ratio {
+  align-items:center;
+  gap:calc(var(--spacing) * .5);
+  border-radius:var(--radius);
+  border-style:var(--tw-border-style);
+  border-width:1px;
+  border-color:var(--border);
+  flex-wrap:wrap;
+  display:flex
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-video-ratio {
+    border-color:color-mix(in oklab,var(--border) 60%,transparent)
+  }
+}
+.generation-panel-video-ratio {
+  background-color:var(--background)
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .generation-panel-video-ratio {
+    background-color:color-mix(in oklab,var(--background) 75%,transparent)
+  }
+}
+.generation-panel-video-ratio {
+  padding-inline:calc(var(--spacing) * 2);
+  padding-block:var(--spacing)
+}
+.generation-panel-video-ratio>span {
+  color:var(--muted-foreground);
+  flex-shrink:0;
+  margin-right:auto;
+  font-size:11px
+}
+.generation-panel-video-ratio button {
+  height:calc(var(--spacing) * 7);
+  border-radius:calc(var(--radius) * .8);
+  padding-inline:calc(var(--spacing) * 1.5);
+  --tw-font-weight:var(--font-weight-medium);
+  font-size:11px;
+  font-weight:var(--font-weight-medium);
+  color:var(--muted-foreground);
+  transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;
+  transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration:var(--tw-duration,var(--default-transition-duration));
+  flex-shrink:0
+}
+@media (hover:hover) {
+  .generation-panel-video-ratio button:hover {
+    background-color:var(--accent);
+    color:var(--accent-foreground)
+  }
+}
+.generation-panel-send-button,.generation-panel-video-ratio button.is-active {
+  background-color:var(--primary);
+  color:var(--primary-foreground)
+}
+.generation-panel-send-button {
+  aspect-ratio:1;
+  width:calc(var(--spacing) * 8);
+  height:calc(var(--spacing) * 8);
+  border-radius:3.40282e+38px;
+  flex-shrink:0;
+  margin-left:auto
+}
+@media (hover:hover) {
+  .generation-panel-send-button:hover {
+    background-color:var(--primary)
+  }
+  @supports (color:color-mix(in lab,red,red)) {
+    .generation-panel-send-button:hover {
+      background-color:color-mix(in oklab,var(--primary) 85%,transparent)
+    }
+  }
+}
+.generation-panel-send-button {
+  border-radius:9999px
+}
+.canvas-size-floating-bar {
+  z-index:30;
+  border-style:var(--tw-border-style);
+  border-width:1px;
+  border-color:#ffffff1a;
+  border-radius:14px;
+  align-items:center;
+  max-width:calc(100vw - 2rem);
+  display:flex;
+  position:absolute;
+  overflow:visible
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .canvas-size-floating-bar {
+    border-color:color-mix(in oklab,var(--color-white) 10%,transparent)
+  }
+}
+.canvas-size-floating-bar {
+  padding:var(--spacing);
+  color:#f2f2f4;
+  --tw-shadow:0 20px 25px -5px var(--tw-shadow-color,#0000001a),0 8px 10px -6px var(--tw-shadow-color,#0000001a);
+  box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);
+  --tw-backdrop-blur:blur(var(--blur-xl));
+  -webkit-backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  background-color:oklab(22.8616% .00258125 -.00923437/.95);
+  box-shadow:0 14px 34px #00000057,inset 0 1px #ffffff0a
+}
+.canvas-size-floating-bar__preset {
+  color:#a6a6af;
+  transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;
+  transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));
+  transition-duration:var(--tw-duration,var(--default-transition-duration))
+}
+@media (hover:hover) {
+  .canvas-size-floating-bar__preset:hover {
+    background-color:#ffffff0f
+  }
+  @supports (color:color-mix(in lab,red,red)) {
+    .canvas-size-floating-bar__preset:hover {
+      background-color:color-mix(in oklab,var(--color-white) 6%,transparent)
+    }
+  }
+  .canvas-size-floating-bar__preset:hover {
+    color:#f2f2f4
+  }
+}
+.canvas-size-floating-bar__preset.is-active {
+  background-color:#ffffff12
+}
+@supports (color:color-mix(in lab,red,red)) {
+  .canvas-size-floating-bar__preset.is-active {
+    background-color:color-mix(in oklab,var(--color-white) 7%,transparent)
+  }
+}
+.canvas-size-floating-bar__preset.is-active {
+  color:#f2f2f4
+}
+@media (hover:hover) {
+  .canvas-size-floating-bar__preset.is-active:hover {
+    background-color:#ffffff17
+  }
+  @supports (color:color-mix(in lab,red,red)) {
+    .canvas-size-floating-bar__preset.is-active:hover {
+      background-color:color-mix(in oklab,var(--color-white) 9%,transparent)
+    }
+  }
+}
+.canvas-size-floating-bar__dimensions {
+  border-color:#ffffff1a
+}

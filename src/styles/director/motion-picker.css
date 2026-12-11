@@ -1,0 +1,149 @@
+.director-station-editor_motionDraft__v7Zoy,.director-station-editor_motionPicker__32J2B {
+  position:absolute;
+  z-index:32;
+  top:65px;
+  left:50%;
+  transform:translateX(-50%);
+  box-sizing:border-box;
+  max-width:calc(100% - 24px);
+  width:360px;
+  border:1px solid #454545;
+  border-radius:12px;
+  padding:14px;
+  background:#202020;
+  color:#eee;
+  font:12px/1.5 system-ui,sans-serif;
+  box-shadow:0 8px 28px #0007
+}
+.director-station-editor_motionDraft__v7Zoy footer,.director-station-editor_motionDraft__v7Zoy header,.director-station-editor_motionDraft__v7Zoy label,.director-station-editor_motionDraft__v7Zoy>div {
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+.director-station-editor_motionDraft__v7Zoy footer,.director-station-editor_motionDraft__v7Zoy header>button {
+  margin-left:auto
+}
+.director-station-editor_motionDraft__v7Zoy footer {
+  margin-top:10px;
+  justify-content:flex-end
+}
+.director-station-editor_motionDraft__v7Zoy h4,.director-station-editor_motionPicker__32J2B h3 {
+  margin:6px 0
+}
+.director-station-editor_motionDraft__v7Zoy button,.director-station-editor_motionDraft__v7Zoy input,.director-station-editor_motionDraft__v7Zoy select,.director-station-editor_motionPicker__32J2B button {
+  border:1px solid #444;
+  border-radius:6px;
+  background:#303030;
+  color:#eee;
+  padding:4px 6px;
+  font:inherit
+}
+.director-station-editor_motionDraft__v7Zoy input[type=number] {
+  width:62px
+}
+.director-station-editor_motionDraft__v7Zoy label {
+  margin:5px 0
+}
+.director-station-editor_motionDraft__v7Zoy input[type=range] {
+  width:100%
+}
+.director-station-editor_motionDraft__v7Zoy button,.director-station-editor_motionPicker__32J2B button {
+  cursor:pointer
+}
+.director-station-editor_motionDraft__v7Zoy button:disabled {
+  opacity:.4
+}
+.director-station-editor_motionPicker__32J2B button {
+  margin:3px
+}
+.director-station-editor_exportProgress__FyheO {
+  margin:auto;
+  padding:20px 24px;
+  min-width:220px;
+  color:#eee;
+  background:#212224;
+  border:1px solid #434548;
+  border-radius:12px
+}
+.director-station-editor_exportProgress__FyheO::backdrop {
+  background:rgb(0 0 0/48%)
+}
+.director-station-editor_exportProgress__FyheO p {
+  margin:10px 0;
+  font-size:13px
+}
+.director-station-editor_exportProgress__FyheO progress {
+  width:100%;
+  accent-color:#aafb42
+}
+.director-station-editor_shotGallery__2QVII {
+  position:absolute;
+  z-index:10;
+  bottom:88px;
+  left:12px;
+  right:12px;
+  max-width:580px;
+  margin:auto;
+  padding:12px;
+  background:#222;
+  border:1px solid #494949;
+  border-radius:12px;
+  color:#eee
+}
+.director-station-editor_shotGallery__2QVII footer,.director-station-editor_shotGallery__2QVII header,.director-station-editor_shotStrip__OOvqK {
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+.director-station-editor_shotGallery__2QVII header {
+  justify-content:space-between
+}
+.director-station-editor_shotGallery__2QVII button {
+  background:#363636;
+  border:1px solid #505050;
+  color:inherit;
+  border-radius:6px;
+  padding:4px 8px
+}
+.director-station-editor_shotStrip__OOvqK {
+  overflow-x:auto;
+  margin:8px 0
+}
+.director-station-editor_shotStrip__OOvqK button[aria-pressed=true] {
+  border-color:#b4ff57
+}
+.director-station-editor_shotStrip__OOvqK img {
+  display:block;
+  object-fit:contain;
+  background:#111
+}
+.director-station-editor_shotGallery__2QVII button:disabled {
+  opacity:.45
+}
+.director-station-editor_cameraTargetPrompt__drNwU {
+  flex-wrap:wrap;
+  justify-content:center;
+  width:max-content;
+  max-width:calc(100% - 24px)
+}
+.director-station-editor_cameraTargetPrompt__drNwU select {
+  max-width:120px;
+  background:#232529;
+  color:inherit;
+  border:1px solid #46484b;
+  border-radius:6px;
+  padding:4px
+}
+.director-station-editor_cameraTargetPrompt__drNwU button:not(:last-child) {
+  background:#eceeeb;
+  color:#191a1c
+}
+.director-station-editor_stageToolbar__vCr9x {
+  top:70px;
+  right:18px;
+  display:flex;
+  z-index:6
+}
+.director-station-editor_cameraTargetPrompt__drNwU,.director-station-editor_stageCameraPreviewOpen__wUX6j,.director-station-editor_stageCameraPreview__e_gY_:not(.director-station-editor_stageCameraPreviewFullscreen__J3En3) {
+  top:110px
+}

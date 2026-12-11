@@ -1,0 +1,35 @@
+// Webpack 31517
+const factory = (A) => {
+  A.exports = {
+    backdrop: "video-transfer-dialog_backdrop__TML_X",
+    nodeRoot: "video-transfer-dialog_nodeRoot__jHpZu",
+    nodePanel: "video-transfer-dialog_nodePanel__BkV6J",
+    panel: "video-transfer-dialog_panel__bR0pX",
+    header: "video-transfer-dialog_header___Dt5Z",
+    fieldTitle: "video-transfer-dialog_fieldTitle__dYE_k",
+    sourceName: "video-transfer-dialog_sourceName__dn7HN",
+    disclaimer: "video-transfer-dialog_disclaimer__s3SHq",
+    close: "video-transfer-dialog_close__s47Qq",
+    tabs: "video-transfer-dialog_tabs__Q3qng",
+    activeTab: "video-transfer-dialog_activeTab__NY_X4",
+    body: "video-transfer-dialog_body__0C4ss",
+    modeHint: "video-transfer-dialog_modeHint__mZDez",
+    sourceVideo: "video-transfer-dialog_sourceVideo__HNEt4",
+    imageGrid: "video-transfer-dialog_imageGrid__gFgLU",
+    addWrap: "video-transfer-dialog_addWrap__8ffgI",
+    uploadButton: "video-transfer-dialog_uploadButton___NKBo",
+    imageOption: "video-transfer-dialog_imageOption__oXCkL",
+    removeImage: "video-transfer-dialog_removeImage__wjxgv",
+    addMenu: "video-transfer-dialog_addMenu__7wCdL",
+    pickerLayer: "video-transfer-dialog_pickerLayer__0hXhZ",
+    pickerBanner: "video-transfer-dialog_pickerBanner__3S7Zu",
+    pickerClose: "video-transfer-dialog_pickerClose__38cab",
+    description: "video-transfer-dialog_description__9J8z_",
+    resolutions: "video-transfer-dialog_resolutions__u23VV",
+    error: "video-transfer-dialog_error__UvTda",
+    footer: "video-transfer-dialog_footer__ugUIt",
+    cancel: "video-transfer-dialog_cancel__zwJgf",
+    submit: "video-transfer-dialog_submit__c9kA0",
+  };
+};
+export default factory;

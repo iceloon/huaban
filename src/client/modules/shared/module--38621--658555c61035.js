@@ -1,0 +1,7 @@
+// Webpack 38621
+const factory = (t, e, i) => {
+  i.d(e, { X: () => s, f: () => n });
+  let n = (t) => 1e3 * t,
+    s = (t) => t / 1e3;
+};
+export default factory;

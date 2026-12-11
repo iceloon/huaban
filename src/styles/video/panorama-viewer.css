@@ -1,0 +1,88 @@
+.panorama-viewer_backdrop__54MML {
+  position:fixed;
+  z-index:2000;
+  inset:0;
+  display:grid;
+  place-items:center;
+  background:rgb(0 0 0/75%);
+  padding:20px
+}
+.panorama-viewer_panel__nnadr {
+  width:min(960px,100%);
+  overflow:hidden;
+  border:1px solid #3c3d43;
+  border-radius:16px;
+  background:#17181c;
+  color:#f1f1f3;
+  box-shadow:0 32px 90px rgb(0 0 0/50%)
+}
+.panorama-viewer_panel__nnadr footer,.panorama-viewer_panel__nnadr header {
+  display:flex;
+  min-height:54px;
+  align-items:center;
+  gap:12px;
+  padding:0 18px
+}
+.panorama-viewer_panel__nnadr header {
+  border-bottom:1px solid #35363b
+}
+.panorama-viewer_panel__nnadr header strong {
+  font-size:14px
+}
+.panorama-viewer_panel__nnadr footer span,.panorama-viewer_panel__nnadr header span {
+  color:#a5a6ad;
+  font-size:12px
+}
+.panorama-viewer_panel__nnadr header button {
+  margin-left:auto;
+  border:0;
+  background:transparent;
+  color:#d7d7dc;
+  font-size:25px;
+  cursor:pointer
+}
+.panorama-viewer_scene__UHUaU {
+  position:relative;
+  width:100%;
+  height:min(60vh,560px);
+  min-height:280px;
+  background:#090a0c;
+  cursor:grab;
+  touch-action:none
+}
+.panorama-viewer_scene__UHUaU:active {
+  cursor:grabbing
+}
+.panorama-viewer_scene__UHUaU p {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#ff9b9b
+}
+.panorama-viewer_panel__nnadr footer {
+  justify-content:flex-end;
+  border-top:1px solid #35363b
+}
+.panorama-viewer_panel__nnadr footer button {
+  border:1px solid #45464b;
+  border-radius:8px;
+  background:#292a2f;
+  padding:7px 11px;
+  color:#ededf0;
+  font-size:12px;
+  cursor:pointer
+}
+.panorama-viewer_panel__nnadr footer button:hover {
+  border-color:#a3fe44
+}
+@media (max-width:600px) {
+  .panorama-viewer_panel__nnadr header span {
+    display:none
+  }
+  .panorama-viewer_panel__nnadr footer {
+    flex-wrap:wrap;
+    justify-content:center;
+    padding:10px
+  }
+}

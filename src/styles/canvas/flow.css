@@ -1,0 +1,202 @@
+.canvas-flow_shell__UNa0L {
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+  background:#0b0c0f
+}
+.canvas-flow_flow__lqeyU {
+  width:100%;
+  height:100%
+}
+.canvas-flow_node__MbDa0 {
+  position:relative;
+  width:100%;
+  height:100%;
+  min-width:72px;
+  min-height:48px;
+  overflow:hidden;
+  border:2px solid #31343b;
+  border-radius:18px;
+  background:#17191d;
+  color:#f2f4f6;
+  box-shadow:0 10px 28px rgb(0 0 0/34%);
+  transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease
+}
+.canvas-flow_node__MbDa0:after {
+  position:absolute;
+  inset:6px;
+  z-index:5;
+  border:3px dashed #2d3036;
+  border-radius:11px;
+  content:"";
+  pointer-events:none;
+  transition:border-color .16s ease,opacity .16s ease
+}
+.canvas-flow_nodeSelected__c9x2I {
+  border-color:#a3fe44;
+  box-shadow:0 0 0 2px rgb(163 254 68/72%),0 10px 28px rgb(0 0 0/42%)
+}
+.canvas-flow_nodeSelected__c9x2I:after {
+  border-color:#3c3f47
+}
+.canvas-flow_nodeHeader__UzCfo {
+  display:flex;
+  position:relative;
+  z-index:2;
+  height:42px;
+  align-items:center;
+  gap:9px;
+  overflow:hidden;
+  background:#191b20;
+  padding:0 16px;
+  color:#e5e7eb;
+  font-size:13px;
+  font-weight:600;
+  line-height:1;
+  white-space:nowrap;
+  text-overflow:ellipsis
+}
+.canvas-flow_nodeHeaderIcon__oJojL {
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  color:#d0d4dc
+}
+.canvas-flow_nodeBody__y9ie9 {
+  position:relative;
+  z-index:1;
+  height:calc(100% - 42px)
+}
+.canvas-flow_media__8Yz_o {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#111214;
+  border-radius:0 0 15px 15px
+}
+.canvas-flow_video__Of1ss {
+  object-fit:contain
+}
+.canvas-flow_placeholder__00aAc {
+  display:grid;
+  width:100%;
+  height:100%;
+  align-content:center;
+  justify-items:center;
+  gap:12px;
+  padding:24px;
+  color:#a1a5ae;
+  font-family:var(--font-geist-mono),ui-monospace,monospace;
+  font-size:16px;
+  line-height:1.5;
+  text-align:center
+}
+.canvas-flow_node__MbDa0[data-flow-node-kind=image],.canvas-flow_node__MbDa0[data-flow-node-kind=video] {
+  background:#050506
+}
+.canvas-flow_node__MbDa0[data-flow-node-kind=image] .canvas-flow_nodeHeader__UzCfo,.canvas-flow_node__MbDa0[data-flow-node-kind=video] .canvas-flow_nodeHeader__UzCfo {
+  background:#08090b
+}
+.canvas-flow_node__MbDa0:not(:has(.canvas-flow_nodeHeader__UzCfo)) {
+  background:#17191d
+}
+.canvas-flow_text__eMh0V {
+  width:100%;
+  height:100%;
+  padding:14px;
+  overflow:hidden;
+  white-space:pre-wrap;
+  word-break:break-word;
+  font-size:14px;
+  line-height:1.5
+}
+.canvas-flow_handle__M34io {
+  z-index:8;
+  width:18px;
+  height:18px;
+  border:3px solid #111218;
+  border-radius:999px;
+  background:#a78bfa;
+  box-shadow:0 0 0 2px rgb(167 139 250/38%),0 0 0 5px rgb(167 139 250/7%);
+  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease
+}
+.canvas-flow_handle__M34io:hover,.canvas-flow_node__MbDa0:hover .canvas-flow_handle__M34io,.canvas-flow_shell__UNa0L .react-flow__handle-connecting {
+  background:#c4a9ff;
+  box-shadow:0 0 0 2px rgb(196 169 255/72%),0 0 18px rgb(167 139 250/66%);
+  transform:scale(1.12)
+}
+.canvas-flow_handleSource__hkui7 {
+  animation:canvas-flow_handle-pulse__GEJdn 2.2s ease-in-out infinite
+}
+.canvas-flow_handleTarget__xGCkW {
+  opacity:.92
+}
+@keyframes canvas-flow_handle-pulse__GEJdn {
+  0%,to {
+    box-shadow:0 0 0 2px rgb(167 139 250/38%),0 0 0 5px rgb(167 139 250/7%)
+  }
+  50% {
+    box-shadow:0 0 0 2px rgb(167 139 250/52%),0 0 0 8px rgb(167 139 250/4%)
+  }
+}
+.canvas-flow_previewBadge__z9YRo {
+  position:absolute;
+  top:12px;
+  left:12px;
+  z-index:10;
+  padding:5px 8px;
+  border:1px solid rgb(255 255 255/12%);
+  border-radius:6px;
+  background:rgb(23 25 29/92%);
+  color:#aab2bd;
+  font-size:11px;
+  pointer-events:none
+}
+.canvas-flow_shell__UNa0L .react-flow__controls {
+  overflow:hidden;
+  border:1px solid rgb(255 255 255/12%);
+  border-radius:8px;
+  box-shadow:0 6px 18px rgb(0 0 0/30%)
+}
+.canvas-flow_shell__UNa0L .react-flow__controls-button {
+  width:30px;
+  height:30px;
+  border-bottom:1px solid rgb(255 255 255/10%);
+  background:#17191d;
+  color:#d9dee5
+}
+.canvas-flow_shell__UNa0L .react-flow__controls-button:last-child {
+  border-bottom:0
+}
+.canvas-flow_shell__UNa0L .react-flow__minimap {
+  overflow:hidden;
+  border:1px solid rgb(255 255 255/12%);
+  border-radius:8px;
+  box-shadow:0 6px 18px rgb(0 0 0/30%)
+}
+.canvas-flow_shell__UNa0L .react-flow__background pattern circle {
+  fill:rgb(255 255 255/14%)
+}
+.canvas-flow_shell__UNa0L .react-flow__edge-path {
+  stroke:#a78bfa;
+  stroke-width:1.75;
+  stroke-dasharray:7 7;
+  stroke-linecap:round
+}
+.canvas-flow_edge__j7nJE .react-flow__edge-path,.canvas-flow_shell__UNa0L .react-flow__edge.animated .react-flow__edge-path {
+  animation:canvas-flow_edge-flow__xV_No 1.8s linear infinite
+}
+@keyframes canvas-flow_edge-flow__xV_No {
+  to {
+    stroke-dashoffset:-42
+  }
+}
+.canvas-flow_shell__UNa0L .react-flow__connection-path {
+  stroke:#a78bfa;
+  stroke-width:1.75;
+  stroke-dasharray:7 7;
+  stroke-linecap:round
+}
