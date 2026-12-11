@@ -1196,29 +1196,18 @@
   font-weight:500;
   overflow:hidden
 }
-.workspace-v23-settings__model-capabilities {
+.workspace-v23-settings__model-type {
   flex:none;
-  gap:2px;
-  display:flex
+  max-width:12em;
+  color:#e4e4e7;
+  color-scheme:dark;
+  background:#26262b;
+  border:1px solid #ffffff28;
+  border-radius:5px;
+  padding:2px 5px;
+  font-size:11px;
 }
-.workspace-v23-settings__model-capabilities button {
-  color:#a1a1aa66;
-  border:1px solid #0000;
-  border-radius:4px;
-  padding:1px 4px;
-  font-size:9px;
-  font-weight:500;
-  line-height:14px
-}
-.workspace-v23-settings__model-capabilities button:hover {
-  color:#a1a1aa;
-  border-color:#ffffff24
-}
-.workspace-v23-settings__model-capabilities button.is-active {
-  color:#60a5fa;
-  background:#3b82f633;
-  border-color:#3b82f66b
-}
+.workspace-v23-settings__model-type:focus-visible { outline:2px solid #a3fe44; }
 .workspace-v23-settings__channel-models-panel article>button {
   color:#a1a1aa80;
   border-radius:6px;

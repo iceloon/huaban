@@ -35,16 +35,7 @@ const factory = (e, t, a) => {
       let s = t.name?.trim() || `渠道 ${a + 1}`,
         o = t.endpoint?.trim() ?? "";
       return (t.models ?? [])
-        .filter((t) => {
-          let a;
-          return (
-            t.name?.trim() &&
-            ((a = t.capabilities ?? []),
-            "video" === e
-              ? a.includes("视频") || /video|seedance|wan-video|veo|sora/i.test(t.name ?? "")
-              : a.includes("图像") || a.includes("生图") || (0, r.yb)(t.name ?? "", o))
-          );
-        })
+        .filter(model => model.name?.trim() && r.supports(model, e, o))
         .map((a, r) => {
           let l = a.name.trim(),
             c = (0, n.dr)(e, o, l),

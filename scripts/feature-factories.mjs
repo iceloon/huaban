@@ -5,6 +5,7 @@ import { transform } from 'esbuild';
 // No application code is executed during compilation. Keep React as one shared
 // runtime: the workspace view receives its element factory and theme from the gate.
 const entries = {
+  'model-types': '../src/features/model-types.mjs',
   'video-tasks': '../src/features/video-tasks.mjs',
   'style-prompt': '../src/features/style-prompt.mjs',
   'workspace-chooser': '../src/components/WorkspaceChooser.jsx',

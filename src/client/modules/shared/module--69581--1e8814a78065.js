@@ -144,9 +144,7 @@ const factory = (e, a, t) => {
           l = a.find((e) => e.name === o && e.models?.some((e) => e.name === n)),
           s = l?.models?.find((e) => e.name === n);
         if (!l?.endpoint || !s?.name) return;
-        let c = s.capabilities ?? [],
-          d = (0, r.yb)(s.name, l.endpoint) || c.some((e) => /^(?:生图|图像|image)$/i.test(e));
-        if (("agent" !== t && "text" !== t) || !d)
+        if (r.supports(s, t, l.endpoint))
           return {
             endpoint: l.endpoint,
             apiKey: l.apiKey ?? "",
@@ -198,17 +196,18 @@ const factory = (e, a, t) => {
       }
     );
   }
-  function b(e, a) {
-    let t = new Set(
-        a.flatMap((e) =>
-          (e.models ?? []).flatMap((a) => (e.name && a.name ? [`${e.name} / ${a.name}`] : [])),
-        ),
-      ),
-      i = !1,
-      o = Object.fromEntries(
-        Object.entries(e).map(([e, a]) => (!a || t.has(a) ? [e, a] : ((i = !0), [e, ""]))),
-      );
-    return i ? o : e;
+  function b(defaults, channels) {
+    let result = defaults;
+    for (const [slot, value] of Object.entries(defaults)) {
+      if (!value) continue;
+      const valid = channels.some(channel => (channel.models ?? []).some(model =>
+        `${channel.name} / ${model.name}` === value && r.supports(model, slot, channel.endpoint)));
+      if (!valid) {
+        if (result === defaults) result = { ...defaults };
+        result[slot] = '';
+      }
+    }
+    return result;
   }
   function h(e, a, t) {
     if (!a || a === t) return e;

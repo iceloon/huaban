@@ -514,16 +514,7 @@ const factory = (e, s, n) => {
     }
   }
   function ea(e, s, n = "") {
-    if ("全部" === s) return !0;
-    let t = (0, B.kF)({ name: e.name, endpoint: n, capabilities: e.capabilities }),
-      i = t.includes("生图");
-    return "图像" === s || "生图" === s
-      ? i
-      : "Agent" === s
-        ? !i && (t.includes("Agent") || t.includes("文本"))
-        : "文本" === s
-          ? t.includes("文本") && !i
-          : t.includes(s);
+    return B.supports(e, s, n);
   }
   function el(e) {
     return [...e].sort((e, s) => {
@@ -1053,7 +1044,7 @@ model: ${s.name}`;
                     (0, t.jsxs)("p", {
                       className: "workspace-v23-settings__model-drawer-hint",
                       children: [
-                        "上游无接口可手动新增模型",
+                        "可手动添加模型；点「确定」后，可在模型旁调整类型。",
                         (0, t.jsx)("span", { children: ex || "请先填写接口地址和 API Key" }),
                       ],
                     }),
@@ -1399,31 +1390,25 @@ model: ${s.name}`;
                           className: "workspace-v23-settings__channel-models-list",
                           children: [
                             H.map((s) => {
-                              let n = (0, B.kF)({
-                                name: s.name,
-                                endpoint: e.endpoint,
-                                capabilities: s.capabilities,
-                              });
+                              const detected = B.choices[B.detect(s, e.endpoint)];
                               return (0, t.jsxs)(
                                 "article",
                                 {
                                   children: [
                                     (0, t.jsx)(er, { name: s.name, id: s.id }),
                                     (0, t.jsx)("strong", { title: s.name, children: s.name }),
-                                    (0, t.jsx)("div", {
-                                      className: "workspace-v23-settings__model-capabilities",
-                                      children: en.map((e) =>
-                                        (0, t.jsx)(
-                                          "button",
-                                          {
-                                            type: "button",
-                                            className: n.includes(e) ? "is-active" : "",
-                                            onClick: () => y(e),
-                                            children: e,
-                                          },
-                                          e,
-                                        ),
-                                      ),
+                                    (0, t.jsxs)("select", {
+                                      className: "workspace-v23-settings__model-type",
+                                      "aria-label": s.name + " 的模型类型",
+                                      title: "模型类型（手动选择优先于自动识别）",
+                                      value: B.selected(s),
+                                      onChange: event => P({ models: e.models.map(model =>
+                                        model.name === s.name ? B.setType(model, event.target.value) : model) }),
+                                      children: [
+                                        (0, t.jsx)("option", { value: "auto", children: "自动 · " + detected }),
+                                        Object.entries(B.choices).map(([value, label]) =>
+                                          (0, t.jsx)("option", { value, children: label }, value)),
+                                      ],
                                     }),
                                     (0, t.jsx)("button", {
                                       type: "button",
